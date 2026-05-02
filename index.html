@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfil Interactivo: Dr. Francisco Javier Quezada Andrade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 40vh;
+            max-height: 400px;
+        }
+        .chart-container-small {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; }
+        }
+        html { scroll-behavior: smooth; }
+        .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .interactive-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .interactive-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); }
+        
+        /* Custom Timeline CSS */
+        .timeline-container { border-left: 4px solid #0d9488; margin-left: 1rem; padding-left: 2rem; position: relative; }
+        .timeline-item { position: relative; margin-bottom: 2.5rem; }
+        .timeline-dot { position: absolute; left: -2.6rem; top: 0; width: 1.25rem; height: 1.25rem; border-radius: 50%; background-color: #fff; border: 4px solid #0d9488; z-index: 10; }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: { 50: '#fafaf9', 100: '#f5f5f4', 800: '#292524', 900: '#1c1917' },
+                        amber: { 600: '#d97706', 700: '#b45309' },
+                        teal: { 600: '#0d9488', 700: '#0f766e', 800: '#115e59' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        serif: ['Merriweather', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased leading-relaxed">
+
+<!-- Chosen Palette: Warm Neutrals (Stone) with Teal and Amber accents -->
+<!-- Application Structure Plan: To accommodate the extensive new CV data, the SPA has evolved into a comprehensive professional portfolio dashboard. It maintains a top navigation bar but expands into 5 pillars: 1. Hero (Bio & Contact), 2. Trayectoria Científica (Academia, Citations updated to 522), 3. Liderazgo Directivo (NEW: Timeline of roles, 4.5 Eval Chart, Awards), 4. Ecosistemas e Innovación (Infrastructure, LAAD, Taller Vertical, POLE), 5. Consultoría (NEW: Industrial Problem Solving). This structure prevents cognitive overload by grouping specific career facets logically. -->
+<!-- Visualization & Content Choices: 
+1. Goal: Compare/Organize Roles -> Viz: HTML/CSS Vertical Timeline. Interaction: Hover effects on cards. Justification: Best for chronological career progression (Tec, TecNM, CEDI).
+2. Goal: Inform Metrics -> Viz: Half-Doughnut Chart (Canvas) for the 4.5/5 Leadership Evaluation. Interaction: Hover tooltip. Justification: Visually striking way to show a high score against a maximum.
+3. Goal: Inform Citations -> Viz: Bar Chart updated to 522.
+4. Goal: Organize Projects -> Viz: CSS Grid cards for Consulting and Infrastructure. NO SVG/Mermaid used. -->
+<!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="fixed top-0 w-full bg-white/90 backdrop-blur-md border-b border-stone-200 z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <span class="text-xl font-bold text-teal-800 tracking-tight">FJQA</span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6 text-sm">
+                    <button onclick="scrollToSection('hero')" class="text-stone-600 hover:text-teal-700 font-bold transition-colors">Inicio</button>
+                    <button onclick="scrollToSection('liderazgo')" class="text-stone-600 hover:text-teal-700 font-bold transition-colors">Liderazgo</button>
+                    <button onclick="scrollToSection('innovacion')" class="text-stone-600 hover:text-teal-700 font-bold transition-colors">Innovación & Ecosistemas</button>
+                    <button onclick="scrollToSection('ciencia')" class="text-stone-600 hover:text-teal-700 font-bold transition-colors">Ciencia</button>
+                    <button onclick="scrollToSection('consultoria')" class="text-stone-600 hover:text-teal-700 font-bold transition-colors">Consultoría</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header id="hero" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-12">
+        <div class="flex-1 space-y-6 fade-in">
+            <div class="inline-block px-4 py-1 rounded-full bg-teal-100 text-teal-800 text-sm font-semibold tracking-wide uppercase">
+                Portafolio Profesional
+            </div>
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-stone-900 leading-tight">
+                Dr. Javier <br/><span class="text-teal-700">Quezada</span>
+            </h1>
+            <p class="text-xl text-stone-600 max-w-2xl font-serif font-bold text-amber-700">
+                Alta Dirección, Liderazgo Adaptativo e Innovación Educativa Disruptiva.
+            </p>
+            <p class="text-base text-stone-600 max-w-2xl">
+                Mexicano, casado y padre de familia. Profesional profundamente comprometido con el servicio y la formación integral de líderes. Cuenta con una trayectoria sólida y ascendente en la alta dirección de instituciones académicas de prestigio, enfocándose en el diseño y ejecución de ecosistemas adaptativos de vanguardia.
+            </p>
+            <div class="flex flex-wrap gap-4 pt-4 text-sm font-medium text-stone-500">
+                <span class="flex items-center gap-2 bg-stone-100 px-3 py-1 rounded-md">📞 33 4561 9300</span>
+                <span class="flex items-center gap-2 bg-stone-100 px-3 py-1 rounded-md">✉️ fcojavier.quezada@gmail.com</span>
+            </div>
+            <div class="flex gap-4 pt-4">
+                <button onclick="scrollToSection('liderazgo')" class="px-6 py-3 bg-teal-700 text-white rounded-lg shadow-md hover:bg-teal-800 transition-colors font-medium">Ver Trayectoria Directiva</button>
+            </div>
+        </div>
+        <div class="w-full md:w-1/3 flex justify-center fade-in">
+            <div class="relative group">
+                <div class="absolute inset-0 bg-teal-600 rounded-full blur-xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
+                <img 
+                    src="DrQuezada.FondoBlanco.jpg" 
+                    alt="Foto de perfil del Dr. Javier Quezada" 
+                    class="relative z-10 w-64 h-64 md:w-80 md:h-80 rounded-full border-8 border-white shadow-2xl object-cover bg-stone-100 object-top"
+                    onerror="this.classList.add('hidden'); document.getElementById('fallback-icon').classList.remove('hidden'); document.getElementById('fallback-icon').classList.add('flex');"
+                >
+                <div id="fallback-icon" class="hidden relative z-10 w-64 h-64 md:w-80 md:h-80 rounded-full bg-gradient-to-tr from-stone-200 to-stone-100 border-8 border-white shadow-xl items-center justify-center text-8xl text-stone-300">
+                    👤
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-32">
+
+        <!-- LIDERAZGO DIRECTIVO Y EVALUACIONES -->
+        <section id="liderazgo" class="scroll-mt-24">
+            <div class="mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4 border-b-4 border-teal-600 inline-block pb-2">Liderazgo y Gestión Directiva</h2>
+                <p class="text-lg text-stone-600 max-w-4xl mt-4">
+                    Más de dos décadas asumiendo roles de máxima responsabilidad en los ecosistemas educativos más importantes de México. Destaca por mantener un promedio de excelencia histórica en evaluaciones corporativas y el desarrollo de equipos de alto rendimiento.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Métricas y Galardones -->
+                <div class="lg:col-span-5 space-y-8 fade-in">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border border-stone-100 text-center">
+                        <h3 class="font-bold text-stone-800 mb-2">Evaluación Directiva Corporativa</h3>
+                        <p class="text-xs text-stone-500 mb-4">Promedio Histórico (2013-2021) calificado como Sobresaliente y Excepcional.</p>
+                        <div class="chart-container-small h-48">
+                            <canvas id="evalGaugeChart"></canvas>
+                        </div>
+                        <div class="flex flex-wrap justify-center gap-2 mt-4 text-xs">
+                            <span class="bg-teal-50 text-teal-800 px-2 py-1 rounded">Integridad</span>
+                            <span class="bg-teal-50 text-teal-800 px-2 py-1 rounded">Planeación Estratégica</span>
+                            <span class="bg-teal-50 text-teal-800 px-2 py-1 rounded">Equipos Alto Rendimiento</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="bg-gradient-to-r from-amber-600 to-amber-500 p-6 rounded-2xl text-white shadow-md flex items-center gap-4">
+                            <div class="text-4xl">🐑</div>
+                            <div>
+                                <h4 class="font-bold text-lg">Premio Borrego de Oro (2012)</h4>
+                                <p class="text-sm text-amber-100">Por cumplimiento y superación histórica de Indicadores Financieros.</p>
+                            </div>
+                        </div>
+                        <div class="bg-gradient-to-r from-teal-800 to-teal-700 p-6 rounded-2xl text-white shadow-md flex items-center gap-4">
+                            <div class="text-4xl">🎖️</div>
+                            <div>
+                                <h4 class="font-bold text-lg">Profesores que Dejan Huella</h4>
+                                <p class="text-sm text-teal-100">Máximo galardón institucional por impacto transformador (2013 y 2018).</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Línea de Tiempo -->
+                <div class="lg:col-span-7 fade-in">
+                    <div class="bg-white p-8 rounded-3xl shadow-lg border border-stone-100 h-full">
+                        <h3 class="font-bold text-xl text-stone-900 mb-8 border-b pb-4">Trayectoria Ejecutiva</h3>
+                        
+                        <div class="timeline-container">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded mb-2 inline-block">2025 - 2026</span>
+                                <h4 class="text-lg font-bold text-stone-800">Director General</h4>
+                                <p class="text-stone-600 text-sm">Colegio Integral Arboledas (CEDI)</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2 py-1 rounded mb-2 inline-block">2022 - 2024</span>
+                                <h4 class="text-lg font-bold text-stone-800">Director General</h4>
+                                <p class="text-stone-600 text-sm">Tecnológico Nacional de México (TecNM) - Campus Chapala</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-1 rounded mb-2 inline-block">2017 - 2022</span>
+                                <h4 class="text-lg font-bold text-stone-800">Director General</h4>
+                                <p class="text-stone-600 text-sm mb-1">Tecnológico de Monterrey - Campus Toluca</p>
+                                <p class="text-xs text-stone-500 italic">Récord histórico de ingresos (2020). Innovación en Infraestructura.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-1 rounded mb-2 inline-block">2011 - 2017</span>
+                                <h4 class="text-lg font-bold text-stone-800">Director General</h4>
+                                <p class="text-stone-600 text-sm mb-1">Tecnológico de Monterrey - Campus Sonora Norte</p>
+                                <p class="text-xs text-stone-500 italic">Elevación del campus de la posición 13 a la 9 nacional. Secundaria TAES en el Top 10.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2 py-1 rounded mb-2 inline-block">1998 - 2010</span>
+                                <h4 class="text-lg font-bold text-stone-800">Diversas Direcciones (Escuela de Ingeniería y Departamentos)</h4>
+                                <p class="text-stone-600 text-sm mb-1">Tecnológico de Monterrey - Campus Guadalajara</p>
+                                <p class="text-xs text-stone-500 italic">Director de la División de Ingeniería y Arquitectura, Dir. de Ciencias Básicas. Pionero en Animación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INNOVACION Y ECOSISTEMAS -->
+        <section id="innovacion" class="scroll-mt-24">
+            <div class="mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4 border-b-4 border-amber-600 inline-block pb-2">Creación de Ecosistemas e Innovación</h2>
+                <p class="text-lg text-stone-600 max-w-4xl mt-4">
+                    El Dr. Quezada ha sido el arquitecto de ecosistemas tecnológicos, deportivos y pedagógicos a nivel nacional, transformando la infraestructura institucional y revolucionando los métodos de enseñanza y vinculación.
+                </p>
+            </div>
+
+            <!-- Infraestructura Tabular -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 fade-in">
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-teal-600 shadow-md">
+                    <div class="text-3xl mb-4">🏟️</div>
+                    <h3 class="font-bold text-lg mb-2 text-stone-800">Campus Toluca: La Congeladora y Labs</h3>
+                    <ul class="text-sm text-stone-600 space-y-2">
+                        <li>• Diseño del ecosistema de bienestar LIFE (Gimnasio y áreas de relajación).</li>
+                        <li>• Construcción del Admission Center (2021).</li>
+                        <li>• Laboratorios avanzados: Blumberg Data Science, Cámara Gesell, Biotecnología.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-amber-600 shadow-md">
+                    <div class="text-3xl mb-4">🏊‍♂️</div>
+                    <h3 class="font-bold text-lg mb-2 text-stone-800">Sonora Norte: Ecosistema Deportivo</h3>
+                    <ul class="text-sm text-stone-600 space-y-2">
+                        <li>• Diseño y construcción de 16,267 m² de área deportiva.</li>
+                        <li>• Incluyó Edificio Polifuncional, Alberca, Gimnasio y Pistas.</li>
+                        <li>• Gestión de campaña financiera de +120 MDP beneficiando a 1,500 alumnos.</li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border-t-4 border-teal-800 shadow-md">
+                    <div class="text-3xl mb-4">🏢</div>
+                    <h3 class="font-bold text-lg mb-2 text-stone-800">Guadalajara: Parque Tecnológico</h3>
+                    <ul class="text-sm text-stone-600 space-y-2">
+                        <li>• Creación del modelo de operación del Parque Tecnológico (2009).</li>
+                        <li>• Atracción de empresas clave: DELL, IBM, HP, Continental.</li>
+                        <li>• Primera AERI BIO (CONACYT) atrayendo $26 MDP.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Innovacion Pedagógica Cards -->
+            <div class="bg-stone-100 rounded-3xl p-8 md:p-12 shadow-inner border border-stone-200 fade-in relative overflow-hidden mb-12">
+                <h3 class="text-2xl font-bold mb-8 text-stone-900 text-center">Revolución en Modelos Educativos</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 interactive-card">
+                        <div class="inline-block px-3 py-1 bg-amber-100 text-amber-800 font-bold rounded text-xs mb-3">Carrera Pionera</div>
+                        <h4 class="font-bold text-teal-800 text-lg mb-2">Licenciatura en Animación y Arte Digital</h4>
+                        <p class="text-sm text-stone-600">Creador e impulsor de este programa <strong>por primera vez en México</strong>. Fundó el Centro de Animación y Arte Digital financiado con Fondos Mixtos, catalizando la industria creativa nacional.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 interactive-card">
+                        <div class="inline-block px-3 py-1 bg-teal-100 text-teal-800 font-bold rounded text-xs mb-3">Dinámica Colaborativa</div>
+                        <h4 class="font-bold text-teal-800 text-lg mb-2">El "Taller Vertical"</h4>
+                        <p class="text-sm text-stone-600">Implementado por primera vez en Ing. Industrial. Equipos integrados por alumnos de <strong>todos los semestres</strong> para resolver problemáticas reales de la comunidad. Hoy replicado en todas las carreras.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modelo POLE -->
+            <div class="bg-stone-900 text-stone-50 rounded-3xl p-8 md:p-12 shadow-xl border border-stone-800 fade-in relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7">
+                        <div class="inline-block px-3 py-1 bg-amber-500 text-amber-900 font-bold rounded text-sm mb-4">Alcance Internacional</div>
+                        <h3 class="text-2xl md:text-3xl font-bold mb-4 text-white">Modelo POLE (Project Oriented Learning Environment)</h3>
+                        <p class="text-stone-300 text-sm md:text-base leading-relaxed mb-6">
+                            Implementación por <strong>primera vez en México</strong> de proyectos multidisciplinarios, asincrónicos e internacionales. Representando al país (1 de 4 equipos en América), el Dr. Quezada lideró la integración de alumnos del Tec GDL con universidades globales. El proceso incluyó un Kickoff presencial en Suiza, trabajo colaborativo asincrónico a distancia resolviendo problemas industriales, y una presentación final de alto impacto.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-5 relative group">
+                        <img 
+                            src="POLE.jpeg" 
+                            alt="Mejores Alumnos Enero-Mayo 2008 Proyecto: POLE en Suiza" 
+                            class="rounded-xl shadow-2xl border border-stone-700 w-full object-cover"
+                            onerror="this.classList.add('hidden'); document.getElementById('fallback-pole').classList.remove('hidden'); document.getElementById('fallback-pole').classList.add('flex');"
+                        >
+                        <div id="fallback-pole" class="hidden w-full h-[220px] rounded-xl bg-stone-800 border border-stone-700 items-center justify-center flex-col text-stone-500 text-center p-6">
+                            <span class="text-4xl mb-2">📸</span>
+                            <span class="font-bold mb-1">Foto del Equipo POLE</span>
+                            <span class="text-xs">Descarga el HTML junto a "POLE.jpeg" para verla.</span>
+                        </div>
+                        <p class="text-[10px] text-stone-400 mt-2 text-center italic">Equipo POLE, Mejores Alumnos Enero-Mayo 2008 (Suiza)</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CIENCIA Y ACADEMIA -->
+        <section id="ciencia" class="scroll-mt-24">
+            <div class="mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4 border-b-4 border-teal-600 inline-block pb-2">Trayectoria Científica y Académica</h2>
+                <p class="text-lg text-stone-600 max-w-4xl mt-4">
+                    Sólidos cimientos en investigación enfocados en Física Cuántica y Sistemas Complejos. Su carrera incluye hitos históricos en el estado de Jalisco y reconocimientos internacionales por publicaciones de alto impacto.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start mb-12">
+                <div class="space-y-6 fade-in">
+                    <!-- UdeG -->
+                    <div class="interactive-card bg-white p-6 rounded-xl border border-stone-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="absolute top-0 right-0 p-4 text-4xl opacity-10">🔬</div>
+                            <h3 class="font-bold text-xl text-teal-800 mb-1">Universidad de Guadalajara (UdeG)</h3>
+                            <p class="text-stone-600 text-xs font-bold mb-3 uppercase tracking-wider">Licenciatura y Primer Doctorado en Jalisco</p>
+                            <p class="text-stone-700 text-sm mb-4">Licenciatura: Tesis publicada en Physical Review Letters. Obtuvo la <strong>primera Mención Honorífica</strong> de la Facultad de Ciencias.<br><br>Doctorado (2003): Reconocido como el <strong>primer Doctor en Física</strong> egresado en el estado de Jalisco.</p>
+                        </div>
+                        <div class="flex flex-col gap-2 mt-2">
+                            <a href="https://scholar.google.com/citations?view_op=view_citation&hl=es&user=OYx9IqUAAAAJ&citation_for_view=OYx9IqUAAAAJ:Tyk-4Ss8FVUC" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:text-teal-900 transition-colors w-max">
+                                Ver Tesis de Licenciatura en Google Scholar <span aria-hidden="true">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- UNAM -->
+                    <div class="interactive-card bg-white p-6 rounded-xl border border-stone-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="absolute top-0 right-0 p-4 text-4xl opacity-10">⚛️</div>
+                            <h3 class="font-bold text-xl text-amber-700 mb-1">UNAM</h3>
+                            <p class="text-stone-600 text-xs font-bold mb-3 uppercase tracking-wider">Maestría en Ciencias</p>
+                            <p class="text-stone-700 text-sm mb-4">Investigación sobre dinámica nuclear simulada mediante ensambles de matrices aleatorias. Publicado en Physical Review B. Reconocida como la tesis con más citas a nivel mundial en su área (1996).</p>
+                        </div>
+                        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=es&user=OYx9IqUAAAAJ&citation_for_view=OYx9IqUAAAAJ:IjCSPb-OGe4C" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-amber-700 hover:text-amber-900 transition-colors w-max">
+                            Ver artículo en Google Scholar <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+
+                    <!-- Los Alamos -->
+                    <div class="interactive-card bg-white p-6 rounded-xl border border-stone-100 shadow-sm relative overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="absolute top-0 right-0 p-4 text-4xl opacity-10">💻</div>
+                            <h3 class="font-bold text-xl text-teal-800 mb-1">Laboratorio Nacional de Los Álamos</h3>
+                            <p class="text-stone-600 text-xs font-bold mb-3 uppercase tracking-wider">Proyecto de Investigación Cuántica</p>
+                            <p class="text-stone-700 text-sm mb-4">Desarrollo del <strong>Método 2pik</strong> para computación cuántica, emulando álgebra booleana mediante resonancias electromagnéticas. Avalado por el grupo de Física Teórica.</p>
+                        </div>
+                        <a href="https://inis.iaea.org/records/n6b20-kk854" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-bold text-teal-700 hover:text-teal-900 transition-colors w-max">
+                            Ver registro en INIS (IAEA) <span aria-hidden="true">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <!-- Gráfico Citas -->
+                    <div class="fade-in bg-white p-8 rounded-2xl shadow-lg border border-stone-100 w-full text-center">
+                        <div class="inline-block px-4 py-2 bg-stone-900 text-amber-400 font-black text-4xl rounded-xl mb-2 shadow-inner">522</div>
+                        <h3 class="font-bold text-stone-800 text-lg">Citas Científicas Registradas</h3>
+                        <p class="text-sm text-stone-500 mb-4">Índice h: 3 | Índice i10: 3 (Google Scholar)</p>
+                        <div class="chart-container h-[20vh] max-h-48">
+                            <canvas id="citationsChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Gaceta Universitaria -->
+                    <div class="fade-in bg-stone-100 p-6 rounded-2xl border border-stone-200 shadow-inner flex flex-col sm:flex-row gap-6 items-center cursor-pointer group" onclick="document.getElementById('article-modal').classList.remove('hidden')">
+                        <div class="w-full sm:w-1/3 relative">
+                            <div class="absolute inset-0 bg-stone-900/10 group-hover:bg-transparent transition-colors z-10 flex items-center justify-center">
+                                <span class="bg-white/90 text-stone-800 px-3 py-1 rounded-full text-xs font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity">Ver Recorte</span>
+                            </div>
+                            <img src="311-36.jpg" alt="Gaceta" class="rounded shadow border border-stone-300 w-full object-cover max-h-32 object-top transition-transform group-hover:scale-105" onerror="this.style.display='none'; document.getElementById('fallback-gaceta-mini').style.display='flex';">
+                            <div id="fallback-gaceta-mini" style="display:none;" class="w-full h-32 rounded bg-stone-200 border border-stone-300 flex items-center justify-center text-3xl">📰</div>
+                        </div>
+                        <div class="w-full sm:w-2/3">
+                            <div class="text-xs font-bold text-teal-700 uppercase tracking-wide mb-1">Gaceta Universitaria (Sep 2003)</div>
+                            <h4 class="font-bold text-stone-900 text-lg leading-tight mb-2">El Primer Doctor en Física de Jalisco</h4>
+                            <p class="text-xs text-stone-600 line-clamp-3">Reportaje "Orgullo universitario" documentando el hito histórico de su graduación. Destaca su visión sobre la computación cuántica y la necesidad de aplicar la ciencia en la industria.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CONSULTORIA Y VINCULACION -->
+        <section id="consultoria" class="scroll-mt-24">
+            <div class="mb-12 fade-in">
+                <h2 class="text-3xl font-bold text-stone-900 mb-4 border-b-4 border-amber-600 inline-block pb-2">Consultoría y Problemáticas Industriales</h2>
+                <p class="text-lg text-stone-600 max-w-4xl mt-4">
+                    Aplicación directa de metodologías analíticas y científicas para la optimización de procesos corporativos reales, liderando Clínicas Empresariales que generan resultados tangibles para la industria.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fade-in">
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow">
+                    <div class="bg-teal-800 p-4 text-center">
+                        <span class="text-3xl">🏭</span>
+                        <h4 class="font-bold text-white mt-2">Plásticos y Tuberías Nac.</h4>
+                    </div>
+                    <div class="p-6 text-sm text-stone-700 flex-1">
+                        Aplicación de <strong>pruebas no destructivas</strong> para la detección de fallas en mangueras industriales. Lideró el diseño y la construcción de una máquina automatizada de secciones para la empresa.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow">
+                    <div class="bg-amber-600 p-4 text-center">
+                        <span class="text-3xl">📊</span>
+                        <h4 class="font-bold text-white mt-2">Marketing Industrial</h4>
+                    </div>
+                    <div class="p-6 text-sm text-stone-700 flex-1">
+                        Implementación de <strong>Diseño de Experimentos (DOE)</strong> enfocado directamente en la reducción estructural de desperdicios operativos, optimizando los recursos y análisis de puestos.
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-stone-200 shadow-lg overflow-hidden flex flex-col hover:shadow-xl transition-shadow">
+                    <div class="bg-stone-800 p-4 text-center">
+                        <span class="text-3xl">👞</span>
+                        <h4 class="font-bold text-white mt-2">Suelas Italia</h4>
+                    </div>
+                    <div class="p-6 text-sm text-stone-700 flex-1">
+                        Análisis y profunda reingeniería de los procesos de producción y sistemas de almacenamiento. Objetivo central: <strong>disminución drástica de los tiempos de entrega (Lead Time)</strong>.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL GACETA -->
+    <div id="article-modal" class="fixed inset-0 bg-stone-900/90 z-[100] hidden flex items-center justify-center p-4 md:p-10" onclick="this.classList.add('hidden')">
+        <div class="relative max-w-4xl w-full max-h-[90vh] flex flex-col items-center">
+            <button class="absolute -top-10 right-0 text-white hover:text-amber-400 text-xl font-bold p-2" onclick="document.getElementById('article-modal').classList.add('hidden')">Cerrar ✕</button>
+            <img src="311-36.jpg" alt="Artículo Completo" class="max-w-full max-h-[85vh] object-contain shadow-2xl rounded" onclick="event.stopPropagation()" onerror="this.classList.add('hidden'); document.getElementById('modal-fallback').classList.remove('hidden'); document.getElementById('modal-fallback').classList.add('block');">
+            
+            <div id="modal-fallback" class="hidden w-full max-w-4xl max-h-[85vh] rounded bg-[#f8f9fa] border border-stone-300 overflow-y-auto text-stone-800 shadow-2xl p-8 md:p-12" onclick="event.stopPropagation()">
+                <div class="flex justify-between items-center border-b-2 border-stone-300 pb-2 mb-6 text-xs md:text-sm font-bold uppercase tracking-widest text-stone-500">
+                    <span>36</span>
+                    <span>1 de septiembre de 2003</span>
+                    <span>Gaceta Universitaria</span>
+                </div>
+                <div class="border-b-8 border-red-800 pb-4 mb-8">
+                    <h4 class="text-5xl md:text-6xl font-serif font-black tracking-tighter text-red-800 leading-none">Orgullo <span class="text-indigo-950">universitario</span></h4>
+                </div>
+                <h5 class="text-3xl md:text-5xl font-black mb-4 text-center uppercase tracking-tight">Javier Quezada Andrade</h5>
+                <p class="text-center italic text-lg md:text-xl text-stone-700 mb-8 font-serif px-4 md:px-10">Egresado de la Universidad de Guadalajara (preparatoria, licenciatura y doctorado), es el primer doctor en física en Jalisco.</p>
+                <div class="text-sm md:text-base text-justify columns-1 md:columns-2 lg:columns-3 gap-8 font-serif space-y-4">
+                    <p><span class="font-bold">Alejandra Tello</span></p>
+                    <p>Trabaja en el Tec de Monterrey, campus Guadalajara, como director del Departamento de Ciencias Básicas, desde 1999. Es originario de León, Guanajuato. Se llama Javier Quezada Andrade y es el primer doctor en física en Jalisco.</p>
+                    <p>Estudió en la prepa 5, de la UdeG. Cursó la licenciatura en física en esta misma casa de estudios y después de estudiar la maestría, en la Universidad Nacional Autónoma de México (UNAM), regresó para tomar el doctorado con especialidad en computación cuántica, en su alma máter. Se graduó el pasado 9 de julio.</p>
+                    <p>El doctor Quezada obtuvo la primera mención honorífica entregada por la entonces Facultad de Ciencias, en la licenciatura, en 1989.</p>
+                    <p>El primer doctor jalisciense en física trabaja con el laboratorio nacional Los Álamos, en Estados Unidos, ya que en México no hay desarrollo práctico de la computación cuántica.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-stone-900 text-stone-400 py-12 text-center border-t border-stone-800">
+        <div class="max-w-4xl mx-auto px-6">
+            <p class="text-stone-300 font-bold text-lg mb-4">Dr. Francisco Javier Quezada Andrade</p>
+            <p class="text-sm max-w-2xl mx-auto leading-relaxed mb-4">
+                Innovador educativo disruptivo, líder adaptativo y científico enfocado en generar impacto real en la sociedad, la academia y la industria.
+            </p>
+            <p class="text-xs">📞 33 4561 9300 | ✉️ fcojavier.quezada@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation Logic
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const navHeight = document.getElementById('navbar').offsetHeight;
+                const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+                window.scrollTo({
+                    top: elementPosition - navHeight - 20, 
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        // Navbar styling on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+            } else {
+                nav.classList.remove('shadow-md');
+            }
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(element => {
+            observer.observe(element);
+        });
+
+        // Chart.js Configuration
+        Chart.defaults.font.family = "'Inter', 'system-ui', 'sans-serif'";
+        Chart.defaults.color = '#57534e'; 
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. Leadership Evaluation Gauge (Half Doughnut)
+            const canvasGauge = document.getElementById('evalGaugeChart');
+            if (canvasGauge) {
+                const ctxGauge = canvasGauge.getContext('2d');
+                new Chart(ctxGauge, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Puntuación Obtenida', 'Margen'],
+                        datasets: [{
+                            data: [4.5, 0.5], // 4.5 out of 5
+                            backgroundColor: ['rgba(13, 148, 136, 1)', 'rgba(231, 229, 228, 1)'],
+                            borderWidth: 0,
+                            circumference: 180,
+                            rotation: 270,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        return context.dataIndex === 0 ? ' Evaluación: 4.5 / 5.0' : '';
+                                    }
+                                }
+                            }
+                        },
+                        cutout: '75%'
+                    },
+                    plugins: [{
+                        id: 'textCenter',
+                        beforeDraw: function(chart) {
+                            var width = chart.width, height = chart.height, ctx = chart.ctx;
+                            ctx.restore();
+                            var fontSize = (height / 100).toFixed(2);
+                            ctx.font = "bold " + fontSize + "em sans-serif";
+                            ctx.textBaseline = "middle";
+                            ctx.fillStyle = "#1c1917";
+                            var text = "4.5 / 5", textX = Math.round((width - ctx.measureText(text).width) / 2), textY = height - 20;
+                            ctx.fillText(text, textX, textY);
+                            ctx.save();
+                        }
+                    }]
+                });
+            }
+
+            // 2. Citations Bar Chart (Updated to 522)
+            const canvasCitations = document.getElementById('citationsChart');
+            if (canvasCitations) {
+                const ctxBar = canvasCitations.getContext('2d');
+                new Chart(ctxBar, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Dinámica Nuclear (Phys. Rev. B) y otras'],
+                        datasets: [{
+                            label: 'Total de Citas Históricas',
+                            data: [522],
+                            backgroundColor: 'rgba(217, 119, 6, 0.8)', 
+                            borderColor: 'rgba(217, 119, 6, 1)',
+                            borderWidth: 1,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        indexAxis: 'y', 
+                        scales: {
+                            x: {
+                                beginAtZero: true,
+                                max: 600,
+                                grid: { color: 'rgba(0, 0, 0, 0.05)' },
+                                ticks: { font: { weight: 'bold' } }
+                            },
+                            y: { display: false }
+                        },
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                backgroundColor: 'rgba(28, 25, 23, 0.9)',
+                                padding: 12,
+                                callbacks: {
+                                    afterLabel: function() { return 'Acorde a registros en Google Scholar.'; }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+        });
+    </script>
+</body>
+</html>
